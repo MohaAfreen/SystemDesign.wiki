@@ -21,7 +21,14 @@ throughput means the number of requests processed per second.
 Response times are usually measured in percentiles. 5oth,99th,99.9th percentile
 99.9 -> out of 1000 requests, time taken by 999 requests is considered.
 
-Approaches to cope up with load are vertical scaling( increasing the computing capacity of single system) or horizontal scaling ( increasing the servers or machines).
+Approaches to cope up with load are vertical scaling (increasing the computing capacity of single system) or horizontal scaling (increasing the servers or machines).
+
+Maintainability:
+It involves fixing bugs, adapting to new use cases, repaying techincal debt and adding new featues.
+technical debt means rework that heppens when you choose a quick-fast solution than a long term solution or design
+priciples to consider to make system maintainable are evolvability, simplicity and operability
+
+
 
 
 
