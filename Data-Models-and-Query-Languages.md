@@ -4,3 +4,22 @@ When we want schema on read approach which means structure is implicit and inter
 
 Relational model represents many-to-one and many-to-many relationships effectively. We can perform complex joins easily.
 When we want schema on write approach which means structure is explicit and database confirms to it.
+
+**Storage and Retrieval**
+Two types of storage engines: Log structured, Page-Oriented
+Consider an example of key value datastore, where the data is added at end of log
+Write operation is easy as data appending takes O(1) time
+Read operation takes O(n) time as it needs full table scan to fetch data and consider the latest occurence of key.
+
+For fast retrieval we need another data structure called index which maintains additional metadata that makes it easier to search.
+Can have more than one index. But indexes degrade the write performance.
+One approach is to maintain an in-memory hash map with key and byte offset. This increases read performance.
+* To avoid running out of disk space, we divide log into segments and perform compaction.
+* Compaction means process of removing duplicate key value pairs and keeping only latest value.
+* We will not modify the existing segements. We will perform compaction and write data into new segment file. 
+* After compaction is done, we will delete old segments and redirects the requests to new files.
+* We will maintain in-memory hash map for each segment containing latest value of key.
+
+Issues we encounter when we follow the above approach
+* 
+
