@@ -43,4 +43,5 @@ Constructing SSTable
 * Once it crosses threshold, the tree will be converted and write as SSTable file. This new file will be recent segement of the database.
 * When a read request comes in, it will first search in memtable and then in latest segment of database.
 * Run merging and compaction algos from time to time
-
+ 
+Storage engines thar are based on the principle of merging and compacting sorted files are called Log Structured Merge Trees( LSM Trees)
