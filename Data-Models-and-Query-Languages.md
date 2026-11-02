@@ -15,8 +15,8 @@ For fast retrieval we need another data structure called index which maintains a
 Can have more than one index. But indexes degrade the write performance.
 One approach is to maintain an in-memory hash map with key and byte offset. This increases read performance.
 * To avoid running out of disk space, we divide log into segments and perform compaction.
-* Compaction means process of removing duplicate key value pairs and keeping only latest value.
-* We will not modify the existing segements. We will perform compaction and write data into new segment file. 
+* Compaction means process of removing duplicate key value pairs and keeping only latest value and also merging the segments.
+* We will not modify the existing segments. We will perform compaction and write data into new segment file. 
 * After compaction is done, we will delete old segments and redirects the requests to new files.
 * We will maintain in-memory hash map for each segment containing latest value of key.
 
@@ -24,5 +24,8 @@ Issues we encounter when we follow the above approach
 * CSV format is not suitable
 * For deleting records we append a special record called tombstone which will be used while compaction to delete all the previous data.
 * If the server restarts, the in-memory hashmap will be deleted. We need to built the hashmap from scratch.
-* 
+* For partially wriiten records we use checksums to validate and then discard.
+* For concurrency control, only one writer thread is used and since it is immutable, several threads can read it simultaneously.
+
+
 
