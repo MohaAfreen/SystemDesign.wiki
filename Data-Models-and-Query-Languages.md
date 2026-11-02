@@ -21,5 +21,8 @@ One approach is to maintain an in-memory hash map with key and byte offset. This
 * We will maintain in-memory hash map for each segment containing latest value of key.
 
 Issues we encounter when we follow the above approach
+* CSV format is not suitable
+* For deleting records we append a special record called tombstone which will be used while compaction to delete all the previous data.
+* If the server restarts, the in-memory hashmap will be deleted. We need to built the hashmap from scratch.
 * 
 
