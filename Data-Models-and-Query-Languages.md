@@ -27,5 +27,7 @@ Issues we encounter when we follow the above approach
 * For partially wriiten records we use checksums to validate and then discard.
 * For concurrency control, only one writer thread is used and since it is immutable, several threads can read it simultaneously.
 
-
-
+Limitations of Hash Table indexes:
+* Not suitable for range queries like if I want to fetch from user100 to user200. It requires getting value for each key.
+* Hash map collisions cause O(n) time complexity
+* The entire hashmap needs to be fit in RAM.
