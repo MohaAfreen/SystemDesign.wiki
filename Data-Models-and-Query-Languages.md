@@ -31,3 +31,9 @@ Limitations of Hash Table indexes:
 * Not suitable for range queries like if I want to fetch from user100 to user200. It requires getting value for each key.
 * Hash map collisions cause O(n) time complexity
 * The entire hashmap needs to be fit in RAM.
+
+*** Sorted String Tables*** 
+* We will maintain sorting order in key value pairs.
+* We will use sparse index which will store key and offset values for few kilobytes.
+* This will solve the problem of huge data in RAM.
+* During compaction and merging merge sort algo will be used.
