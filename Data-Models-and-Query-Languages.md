@@ -45,3 +45,8 @@ Constructing SSTable
 * Run merging and compaction algos from time to time
  
 Storage engines thar are based on the principle of merging and compacting sorted files are called Log Structured Merge Trees( LSM Trees)
+
+** B-Trees**
+B-Trees are used as indexes in some traditional databases.
+In B-Trees, we maintain data in fixed sized blocks or pages
+Each page contains several keys and references to other pages.
