@@ -46,7 +46,10 @@ Constructing SSTable
  
 Storage engines thar are based on the principle of merging and compacting sorted files are called Log Structured Merge Trees( LSM Trees)
 
-** B-Trees**
-B-Trees are used as indexes in some traditional databases.
-In B-Trees, we maintain data in fixed sized blocks or pages
-Each page contains several keys and references to other pages.
+** B-Trees **
+* B-Trees are used as indexes in some traditional databases.
+* In B-Trees, we maintain data in fixed sized blocks or pages
+* Each page contains several keys and references to other pages.
+* The number of references to child pages in one page of the B-tree is called the branching factor
+* If there isn’t enough free space in the page to accommodate the new key, it is split into two half-full pages, and the parent page is updated to account for the new subdivision of key ranges
+
