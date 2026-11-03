@@ -56,6 +56,11 @@ Storage engines thar are based on the principle of merging and compacting sorted
 
 One database write leading to multiple disk writes is called write amplification. This directly affects the performance of the database. As frequent writes degrades the disk.
 
-LSM vs B-Trees
-LSM are optimized for writes as they are sequential. minimal disk arm movements. can use range/page level locks for concurrency. Suffer from internal fragmentation as pages are scattered.
-B-Trees are optimized for reads and minimal for writes as several pages needs to be modified. heavy disk arm movements. need to use in-memory lock tables for concurrency. Suffer from background compaction processes.
+***LSM vs B-Trees***
+* LSM are optimized for writes as they are sequential.
+* minimal disk arm movements. can use range/page level locks for concurrency. 
+* Suffer from internal fragmentation as pages are scattered.
+
+* B-Trees are optimized for reads and minimal for writes as several pages needs to be modified.
+* heavy disk arm movements. need to use in-memory lock tables for concurrency.
+* Suffer from background compaction processes.
