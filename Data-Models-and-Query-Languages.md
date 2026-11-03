@@ -54,5 +54,8 @@ Storage engines thar are based on the principle of merging and compacting sorted
 * If there isn’t enough free space in the page to accommodate the new key, it is split into two half-full pages, and the parent page is updated to account for the new subdivision of key ranges.
 * To make database resilient to crashes we maintain ana additional data structure called Write ahead log to which we write the data then we write to B-tree.
 
-One database write leading to multiple disk writes is called write amplification. This directly affects the performance of the database. As frequent writes degardes the disk.
+One database write leading to multiple disk writes is called write amplification. This directly affects the performance of the database. As frequent writes degrades the disk.
 
+LSM vs B-Trees
+LSM are optimized for writes as they are sequential. minimal disk arm movements. can use range/page level locks for concurrency. Suffer from internal fragmentation as pages are scattered.
+B-Trees are optimized for reads and minimal for writes as several pages needs to be modified. heavy disk arm movements. need to use in-memory lock tables for concurrency. Suffer from background compaction processes.
