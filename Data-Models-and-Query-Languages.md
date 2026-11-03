@@ -39,7 +39,7 @@ Limitations of Hash Table indexes:
 * During compaction and merging merge sort algo will be used.
 
 Constructing SSTable
-* When a write request comes, it will be inserted in an in-memory Balanced tree called memtable
+* When a write request comes, it will be inserted in an in-memory Red-black or AVL tree called memtable
 * Once it crosses threshold, the tree will be converted and write as SSTable file. This new file will be recent segement of the database.
 * When a read request comes in, it will first search in memtable and then in latest segment of database.
 * Run merging and compaction algos from time to time
