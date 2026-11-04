@@ -64,3 +64,7 @@ One database write leading to multiple disk writes is called write amplification
 * B-Trees are optimized for reads and minimal for writes as several pages needs to be modified.
 * Heavy disk arm movements. need to use in-memory lock tables for concurrency.
 * Suffer from background compaction processes.
+
+In indexes, value will be stored either as actual row which is clustered index or as reference to row stored elsewhere which is nonclustered index
+The place where data is stored in an unorganized way is called heap file
+We use the heap file approach so that we won't duplicate data for multiple indexes
