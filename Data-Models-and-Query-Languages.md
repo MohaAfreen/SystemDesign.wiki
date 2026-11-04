@@ -66,5 +66,9 @@ One database write leading to multiple disk writes is called write amplification
 * Suffer from background compaction processes.
 
 In indexes, value will be stored either as actual row which is clustered index or as reference to row stored elsewhere which is nonclustered index
-The place where data is stored in an unorganized way is called heap file
-We use the heap file approach so that we won't duplicate data for multiple indexes
+The place where data is stored in an unorganized way is called heap file.
+We use the heap file approach so that we won't duplicate data for multiple indexes.
+
+In nonclustered index, one approach is to refer to a heap file and other approach is to point to clustered index.
+Several hopping will impact performnace.
+Covering index -> the index with only certain columns, for some of the queries only these indexes are sufficient.
