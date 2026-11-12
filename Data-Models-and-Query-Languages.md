@@ -80,4 +80,48 @@ There are two schemas followed in OLAP databases which is star schema and snowfl
 Star schema refers to a table at center called facts table which has data on events and also refers to different tables called dimension tables.
 
 Column oriented storage:
-Data related to columns are stored together.
+Data related to columns are stored together. 
+For faster analytics on data warehouses like snowflake bit-map index is used.
+It works efficiently if the columns have repeated values or less distinct values
+Example 
+
+orders table with 5 rows (indexed 0 through 4). In a columnar store, each column is saved on disk as its own separate array in the exact same row order:
+• country column array: ['SG', 'US', 'SG', 'UK', 'SG']
+• status column array: ['paid', 'pending', 'paid', 'paid', 'cancelled']
+• amount column array: [100, 250, 50, 300, 75]
+
+
+The Bitmap Indexes
+
+For the low-cardinality columns (country and status), the database maintains precomputed bitmaps where each bit position (0 to 4) maps directly to the array index above:
+• Bitmaps for country:
+	• SG: 1 0 1 0 1 (1s at index 0, 2, 4)
+	• US: 0 1 0 0 0 (1 at index 1)
+	• UK: 0 0 0 1 0 (1 at index 3)
+• Bitmaps for status:
+	• paid: 1 0 1 1 0 (1s at index 0, 2, 3)
+	• pending: 0 1 0 0 0 (1 at index 1)
+	• cancelled: 0 0 0 0 1 (1 at index 4)
+
+3. Executing a Query
+sql
+SELECT SUM(amount) FROM orders WHERE country = 'SG' AND status = 'paid';
+Use code with caution.
+Here is how the database executes it without touching the amount column yet:
+• Step 1: Fetch the two bitmaps.
+	• country = 'SG' → 1 0 1 0 1
+	• status = 'paid' → 1 0 1 1 0
+• Step 2: Run a bitwise AND.text
+  1 0 1 0 1   (SG)
+& 1 0 1 1 0   (paid)
+-----------
+  1 0 1 0 0   (Result)
+Use code with caution.
+• Step 3: Read the matching positions.
+	• The result bitmap 1 0 1 0 0 has 1s only at position 0 and position 2.
+• Step 4: Jump directly to amount using array math.
+	• The database never had to read the amount values for rows 1, 3, or 4.
+	• Because amount is an array of 4-byte integers starting at memory/disk offset 0, it jumps straight to:
+	• Index 0: 0 + (0 * 4 bytes) → reads 100
+	• Index 2: 0 + (2 * 4 bytes) → reads 50
+• Finally, it adds them together (100 + 50) and returns 150.
