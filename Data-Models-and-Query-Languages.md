@@ -72,3 +72,12 @@ We use the heap file approach so that we won't duplicate data for multiple index
 In nonclustered index, one approach is to refer to a heap file and other approach is to point to clustered index.
 Several hopping will impact performnace.
 Covering index -> the index with only certain columns, for some of the queries only these indexes are sufficient.
+
+Online Transaction Processing involves read and write to databases with low latency
+Online Analytics Processing involves performing aggregate operations such as statistics on data.
+The OLAP involves extracting from OLTP databases, transform data and storing into data warehouses which can be used later for analytics.
+There are two schemas followed in OLAP databases which is star schema and snowflake schema.
+Star schema refers to a table at center called facts table which has data on events and also refers to different tables called dimension tables.
+
+Column oriented storage:
+Data related to columns are stored together.
