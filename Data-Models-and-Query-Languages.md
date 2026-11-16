@@ -125,3 +125,10 @@ Use code with caution.
 	• Index 0: 0 + (0 * 4 bytes) → reads 100
 	• Index 2: 0 + (2 * 4 bytes) → reads 50
 • Finally, it adds them together (100 + 50) and returns 150.
+
+
+* We can create a cache for frequent aggregates which is called materialized views. 
+* A special case of materialized view is OLAP Cube. It is grid by grouping data from different dimensions
+* Lets take an example of two dimension , which we can imagine as a graph. 
+* It will be more easier to use data cube and get analytics data quickly.
+
